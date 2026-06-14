@@ -253,7 +253,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Chips de categorias */
 .chips {
-  position: sticky; top: calc(var(--nav-h) + 70px); z-index: 44;
+  position: sticky; top: calc(var(--nav-h) + 96px); z-index: 44;
   display: flex; gap: 9px; overflow-x: auto; padding: 12px 0; margin-bottom: 4px;
   background: linear-gradient(var(--cream) 72%, rgba(255,251,241,0));
   scrollbar-width: thin;

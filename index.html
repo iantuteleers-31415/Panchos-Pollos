@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pancho's Pollos · Pollos a las brasas en Providencia</title>
+  <meta name="description" content="Pancho's Pollos: pollos a las brasas asados en su punto y comida casera chilena en Providencia. Mira la carta, filtra por categoría y elige servir o para llevar. Valenzuela Castillo 1285." />
+  <meta name="theme-color" content="#141414" />
+
+  <meta property="og:title" content="Pancho's Pollos · El mejor pollo de Chile" />
+  <meta property="og:description" content="Pollos a las brasas y comida casera chilena en Providencia. Valenzuela Castillo 1285." />
+  <meta property="og:type" content="restaurant" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23141414'/%3E%3Ccircle cx='50' cy='52' r='30' fill='%23FFC107'/%3E%3Ctext x='50' y='66' font-size='38' text-anchor='middle'%3E%F0%9F%90%94%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-modo="servir">
+  <a class="skip-link" href="#carta">Ir a la carta</a>
+
+  <!-- Barra superior -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="topbar__item topbar__loc">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Valenzuela Castillo 1285, Providencia
+      </span>
+      <span class="topbar__item">Pide con anticipación 🔥</span>
+      <a class="topbar__item topbar__phone" href="tel:+56233461215">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1z"/></svg>
+        +56 2 3346 1215
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio" aria-label="Pancho's Pollos, inicio">
+        <span class="brand__logo" id="brandLogo">
+          <img src="assets/img/logo.png" alt="Logo de Pancho's Pollos" onerror="this.parentNode.classList.add('brand__logo--empty'); this.remove();" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Pancho's <b>Pollos</b></span>
+          <span class="brand__sub">El mejor pollo de Chile</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#carta">La Carta</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--yellow btn--sm" href="tel:+56233461215">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1z"/></svg>
+          Llamar
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu movil -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <a href="#carta">La Carta</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+    <a class="btn btn--primary" href="tel:+56233461215">Llamar para pedir</a>
+  </div>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__rays" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow eyebrow--light">Pollos a las brasas · Providencia</p>
+        <h1 class="hero__title">El mejor <b>pollo</b><br />de Chile</h1>
+        <p class="hero__lead">Asados en su punto a la brasa y comida casera chilena bien abundante. Mira la carta completa, filtra por categoría y elige servir en el local o para llevar.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#carta">Ver la carta</a>
+          <a class="btn btn--ghost btn--lg" href="tel:+56233461215">Llamar para pedir</a>
+        </div>
+        <div class="hero__meta">
+          <span class="hero__chip">🔥 Asado a la brasa</span>
+          <span class="hero__chip">🍗 Comida casera chilena</span>
+          <span class="hero__chip">🥡 Servir o para llevar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tira de destacados -->
+    <section class="highlights" aria-label="Destacados">
+      <div class="container highlights__inner" id="highlights-inner"></div>
+    </section>
+
+    <!-- Carta -->
+    <section class="carta" id="carta">
+      <div class="container">
+        <header class="carta__head">
+          <p class="eyebrow" style="justify-content:center">Nuestra carta</p>
+          <h2 class="section__title">Elige y pide tu favorito</h2>
+          <p class="section__intro">Toca una categoría, busca un plato o cambia entre servir y para llevar.</p>
+        </header>
+
+        <!-- Barra de herramientas: buscar + servir/llevar + filtros -->
+        <div class="toolbar">
+          <div class="container toolbar__row" style="width:100%">
+            <div class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M10 4a6 6 0 1 0 3.7 10.7l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+              <input type="search" id="buscar" placeholder="Buscar un plato..." aria-label="Buscar un plato" autocomplete="off" />
+            </div>
+            <div class="segmented" role="group" aria-label="Servir o para llevar">
+              <button type="button" data-modo="servir" class="is-active">🍽️ Servir</button>
+              <button type="button" data-modo="llevar">🥡 Para llevar</button>
+            </div>
+            <button type="button" class="pill-filter" id="filtro-veg" aria-pressed="false">🥗 Sin carne</button>
+          </div>
+          <p class="envase-note" id="envase-note"></p>
+        </div>
+
+        <!-- Chips de categorias -->
+        <nav class="chips" id="chips" aria-label="Categorías de la carta"></nav>
+
+        <!-- Contenido -->
+        <div id="carta-content"></div>
+        <p class="no-results" id="no-results">No encontramos platos con ese nombre. Prueba con otra palabra.</p>
+
+        <div class="carta__foot">
+          <p>¿Listo para pedir? Llámanos y retira en el local.</p>
+          <a class="btn btn--primary btn--lg" href="tel:+56233461215">Llamar +56 2 3346 1215</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section class="section nosotros" id="nosotros" style="padding: clamp(56px,5vw,104px) 0">
+      <div class="container nosotros__inner">
+        <div class="nosotros__art">
+          <img src="assets/img/logo.png" alt="Mascota de Pancho's Pollos" onerror="this.remove(); var f=document.getElementById('artFallback'); if(f) f.style.display='block';" />
+          <span class="fallback" id="artFallback" style="display:none" aria-hidden="true">🐔</span>
+        </div>
+        <div class="nosotros__body">
+          <p class="eyebrow eyebrow--light">Nosotros</p>
+          <h2 class="section__title">Un clásico de barrio en Providencia</h2>
+          <p>En Pancho's Pollos preparamos pollos a las brasas todos los días, asados en su punto, con el sabor de siempre. Junto a ellos, comida casera chilena de verdad: cazuelas, costillar, charquicán, estofados y guisos bien abundantes.</p>
+          <p>Comida honesta, porciones generosas y precios de barrio. Para comer en el local o llevar a la casa.</p>
+          <ul class="checklist">
+            <li>Pollo asado a la brasa, hecho al día</li>
+            <li>Cocina casera chilena, abundante</li>
+            <li>Servir en el local o para llevar</li>
+          </ul>
+          <a class="btn btn--yellow" href="#carta">Ver la carta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section contacto" id="contacto" style="padding: clamp(56px,5vw,104px) 0">
+      <div class="container contacto__inner">
+        <div class="contacto__info">
+          <p class="eyebrow">Visítanos</p>
+          <h2 class="section__title">Ubicación y horarios</h2>
+
+          <div class="infocard">
+            <h3>Dirección</h3>
+            <p>Valenzuela Castillo 1285, Providencia<br />Región Metropolitana, Santiago</p>
+            <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=Pancho's+Pollos+Valenzuela+Castillo+1285+Providencia" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+
+          <div class="infocard">
+            <h3>Horario</h3>
+            <ul class="hours" id="hours-list"></ul>
+            <p class="muted">Se recomienda pedir con anticipación por teléfono.</p>
+          </div>
+
+          <div class="infocard">
+            <h3>Pedidos</h3>
+            <p>Teléfono: <a href="tel:+56233461215">+56 2 3346 1215</a></p>
+            <p class="muted">Se recomienda pedir con anticipación.</p>
+          </div>
+        </div>
+        <div class="contacto__map">
+          <iframe
+            title="Mapa de Pancho's Pollos en Valenzuela Castillo 1285, Providencia"
+            src="https://www.google.com/maps?q=Valenzuela+Castillo+1285+Providencia+Santiago&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__logo" id="brandLogoFoot">
+          <img src="assets/img/logo.png" alt="" onerror="this.parentNode.classList.add('brand__logo--empty'); this.remove();" />
+        </span>
+        <div>
+          <span class="brand__name">Pancho's <b>Pollos</b></span>
+          <p class="footer__tag">El mejor pollo de Chile</p>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h4>Visítanos</h4>
+          <p>Valenzuela Castillo 1285<br />Providencia, Santiago</p>
+        </div>
+        <div>
+          <h4>Horario</h4>
+          <p>Lun a vie: 9:00 a 20:00<br />Sábado: 9:00 a 16:00<br />Domingo: 9:00 a 15:00</p>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <p>
+            <a href="tel:+56233461215">+56 2 3346 1215</a><br />
+            <a href="https://panchospollos.cl" target="_blank" rel="noopener">panchospollos.cl</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© <span id="year"></span> Pancho's Pollos. Todos los derechos reservados.</p>
+        <p class="footer__credit">Sitio creado por <a href="#">AIMA</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Llamar flotante -->
+  <a class="fab" href="tel:+56233461215" aria-label="Llamar para pedir">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1z"/></svg>
+    Llamar
+  </a>
+
+  <script src="data/menu.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

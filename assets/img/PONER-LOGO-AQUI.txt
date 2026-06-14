@@ -1,0 +1,7 @@
+Guarda aquí el logo del pollo con el nombre exacto:
+
+    logo.png
+
+Ideal: PNG cuadrado (por ejemplo 512x512 o 1024x1024).
+
+Si este archivo no existe, el sitio igual funciona y muestra un 🐔 como respaldo.

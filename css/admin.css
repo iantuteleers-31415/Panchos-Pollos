@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Pancho's Pollos - Editor de la carta (para el dueno)
+   Objetivo: lo mas simple posible, letras grandes y ajustables, alto contraste.
+   Todo en rem: cambiar el tamano de letra (html font-size) escala TODO.
+   ========================================================================== */
+
+:root {
+  --red: #E11B1B;
+  --red-deep: #B31111;
+  --green: #1F9D4D;
+  --green-deep: #167a3b;
+  --yellow: #FFC107;
+  --black: #141414;
+  --ink: #20160F;
+  --ink-soft: #6B5B4D;
+  --cream: #FFFBF1;
+  --paper: #FFFFFF;
+  --line: #E2D8C8;
+  --line-strong: #C9BBA4;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* El tamano base lo fija JS (control A- / A+). Por defecto: grande. */
+html { font-size: 22px; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 7rem;
+}
+
+button { font-family: var(--sans); cursor: pointer; }
+input { font-family: var(--sans); }
+
+.wrap { width: min(900px, 94vw); margin-inline: auto; }
+
+/* ===================== Barra superior ===================== */
+.admin-top {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--black); color: #fff;
+  border-bottom: 4px solid var(--yellow);
+}
+.admin-top__inner { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; padding: 0.7rem 0; }
+.admin-top__title { font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
+.admin-top__title b { color: var(--yellow); }
+.admin-top__spacer { flex: 1; }
+
+.fontctl { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,.1); border-radius: 999px; padding: 0.25rem; }
+.fontctl span { font-size: 0.7rem; color: #f0e6d4; padding: 0 0.3rem; }
+.fontctl button {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; border: none;
+  background: var(--yellow); color: var(--black); font-weight: 800; font-size: 1rem; line-height: 1;
+}
+.fontctl button:active { transform: scale(.94); }
+
+.btn-ver {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: #fff; color: var(--black); font-weight: 700; font-size: 0.82rem;
+  border: none; border-radius: 999px; padding: 0.55rem 1rem; text-decoration: none;
+}
+
+/* ===================== Intro ===================== */
+.admin-intro { padding: 1.2rem 0 0.4rem; }
+.admin-intro h1 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--ink); }
+.admin-intro p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.4rem; max-width: 40ch; }
+.admin-intro .saved-flag { display: inline-block; margin-top: 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--green-deep); }
+
+/* ===================== Categoria ===================== */
+.acat {
+  background: var(--paper); border: 2px solid var(--line); border-radius: 1rem;
+  margin: 1rem 0; padding: 1rem; box-shadow: 0 2px 10px rgba(20,16,12,.06);
+}
+.acat__head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding-bottom: 0.7rem; border-bottom: 2px solid var(--line); }
+.acat__emoji {
+  width: 3rem; height: 3rem; flex: none; text-align: center; font-size: 1.5rem;
+  border: 2px solid var(--line-strong); border-radius: 0.7rem; background: var(--cream);
+}
+.acat__name {
+  flex: 1; min-width: 10rem; font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--ink);
+  border: 2px solid transparent; border-radius: 0.6rem; padding: 0.4rem 0.6rem; background: var(--cream);
+}
+.acat__name:focus, .acat__emoji:focus { outline: none; border-color: var(--red); }
+.acat__del {
+  border: 2px solid var(--line-strong); background: #fff; color: var(--ink-soft);
+  border-radius: 999px; padding: 0.45rem 0.9rem; font-weight: 700; font-size: 0.8rem;
+}
+.acat__del:hover { border-color: var(--red); color: var(--red); }
+
+/* ===================== Plato ===================== */
+.aitem { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; padding: 0.85rem 0; border-bottom: 1px dashed var(--line); }
+.aitem:last-of-type { border-bottom: none; }
+.aitem__name {
+  flex: 1; min-width: 12rem; font-size: 1rem; font-weight: 600; color: var(--ink);
+  border: 2px solid var(--line-strong); border-radius: 0.6rem; padding: 0.6rem 0.7rem; background: #fff;
+}
+.aitem__name:focus { outline: none; border-color: var(--red); }
+
+/* Stepper de precio */
+.stepper { display: inline-flex; align-items: center; gap: 0; border: 2px solid var(--line-strong); border-radius: 0.7rem; overflow: hidden; background: #fff; }
+.stepper button {
+  width: 2.6rem; height: 2.8rem; border: none; background: var(--cream); color: var(--red);
+  font-size: 1.5rem; font-weight: 800; line-height: 1;
+}
+.stepper button:active { background: var(--yellow); }
+.stepper .peso { padding-left: 0.6rem; color: var(--ink-soft); font-weight: 700; }
+.stepper input {
+  width: 5rem; height: 2.8rem; border: none; text-align: center;
+  font-size: 1.1rem; font-weight: 800; color: var(--ink); background: #fff; -moz-appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Toggle agotado */
+.toggle-stock {
+  border: 2px solid var(--green); background: rgba(31,157,77,.12); color: var(--green-deep);
+  border-radius: 999px; padding: 0.55rem 0.9rem; font-weight: 700; font-size: 0.85rem; white-space: nowrap;
+}
+.toggle-stock.is-off { border-color: var(--line-strong); background: #f1ece2; color: var(--ink-soft); }
+
+.aitem__del {
+  width: 2.8rem; height: 2.8rem; flex: none; border: 2px solid var(--line-strong); background: #fff; color: var(--red);
+  border-radius: 0.7rem; font-size: 1.2rem; font-weight: 800;
+}
+.aitem__del:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* Bloque avanzado (precio llevar) */
+.aitem__more {
+  flex-basis: 100%; display: none; gap: 0.6rem; align-items: center;
+  padding: 0.6rem 0 0.2rem; color: var(--ink-soft); font-size: 0.85rem;
+}
+.aitem__more.is-open { display: flex; flex-wrap: wrap; }
+.aitem__more .stepper input { width: 5rem; }
+.more-toggle {
+  background: none; border: none; color: var(--ink-soft); font-size: 0.78rem; font-weight: 700;
+  text-decoration: underline; padding: 0.3rem 0; flex-basis: 100%; text-align: left;
+}
+
+/* Botones agregar */
+.add-item {
+  width: 100%; margin-top: 0.8rem; border: 2px dashed var(--line-strong); background: var(--cream);
+  color: var(--ink); border-radius: 0.8rem; padding: 0.8rem; font-weight: 700; font-size: 0.95rem;
+}
+.add-item:hover { border-color: var(--green); color: var(--green-deep); }
+.add-cat {
+  width: 100%; margin: 1.2rem 0; border: 3px dashed var(--line-strong); background: #fff;
+  color: var(--ink); border-radius: 1rem; padding: 1.1rem; font-weight: 800; font-size: 1.05rem;
+}
+.add-cat:hover { border-color: var(--green); color: var(--green-deep); }
+
+/* ===================== Barra inferior ===================== */
+.admin-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  background: var(--black); border-top: 4px solid var(--yellow);
+  padding: 0.7rem 0;
+}
+.admin-bar__inner { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+.bar-btn {
+  flex: 1; min-width: 8rem; border: none; border-radius: 0.8rem; padding: 0.9rem 0.8rem;
+  font-weight: 800; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  text-decoration: none;
+}
+.bar-btn--save { background: var(--green); color: #fff; flex: 2; min-width: 12rem; font-size: 1.1rem; }
+.bar-btn--save:active { background: var(--green-deep); }
+.bar-btn--ghost { background: rgba(255,255,255,.12); color: #fff; }
+.bar-btn--ghost:hover { background: rgba(255,255,255,.22); }
+.bar-btn--danger { background: rgba(255,255,255,.12); color: #ffd2d2; }
+.bar-btn--danger:hover { background: var(--red); color: #fff; }
+
+/* ===================== Toast ===================== */
+.toast {
+  position: fixed; left: 50%; bottom: 6.5rem; transform: translateX(-50%) translateY(1.5rem);
+  background: var(--ink); color: #fff; padding: 0.9rem 1.2rem; border-radius: 0.9rem;
+  font-weight: 700; font-size: 0.95rem; box-shadow: 0 12px 30px rgba(0,0,0,.3);
+  display: flex; align-items: center; gap: 0.9rem; opacity: 0; pointer-events: none; transition: .25s; z-index: 70;
+  max-width: 92vw;
+}
+.toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.toast button {
+  background: var(--yellow); color: var(--black); border: none; border-radius: 999px;
+  padding: 0.4rem 0.9rem; font-weight: 800; font-size: 0.85rem;
+}
+
+/* ===================== Dialogo ===================== */
+.confirm-back {
+  position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 80;
+  display: none; align-items: center; justify-content: center; padding: 1rem;
+}
+.confirm-back.is-on { display: flex; }
+.confirm {
+  background: #fff; border-radius: 1rem; padding: 1.4rem; width: min(420px, 92vw); text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+.confirm h3 { font-family: var(--display); font-weight: 800; font-size: 1.3rem; margin-bottom: 0.5rem; }
+.confirm p { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 1.2rem; }
+.confirm__actions { display: flex; gap: 0.6rem; }
+.confirm__actions button { flex: 1; border: none; border-radius: 0.8rem; padding: 0.85rem; font-weight: 800; font-size: 1rem; }
+.confirm__no { background: #eee; color: var(--ink); }
+.confirm__yes { background: var(--red); color: #fff; }
+
+@media (max-width: 560px) {
+  .bar-btn { min-width: 0; font-size: 0.82rem; padding: 0.8rem 0.5rem; }
+  .bar-btn--save { flex-basis: 100%; }
+}
